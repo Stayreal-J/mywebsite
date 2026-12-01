@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#cfefeb">
+<title>Jing Peng</title>
+<meta name="description" content="Explore Jing Peng’s hillside town, with projects in accessibility and payments, a music and film sketchbook, a home kitchen and a travel journal.">
+<link rel="stylesheet" href="town.css">
+<link rel="stylesheet" href="chapters.css">
+<link rel="stylesheet" href="journal.css">
+<link rel="stylesheet" href="lines.css">
+<style>
+/* A grouped place index keeps the full collection easy to browse. */
+#index-dialog { width:min(28rem,calc(100vw - 28px)); overscroll-behavior:contain; scrollbar-gutter:stable; }
+#index-dialog .dialog-head { position:sticky; top:-1.5rem; z-index:1; margin:-1.5rem -1.5rem 0; padding:1.25rem 1.5rem .85rem; background:var(--cream); }
+#index-dialog .dialog-head h2 { font-size:1.8rem; }
+#index-dialog .close { flex:none; min-width:44px; min-height:44px; }
+#route-list { margin:.35rem 0 .75rem; }
+#route-list ol { list-style:none; padding:0; margin:0; }
+.route-group { border-top:1px dashed #a7bdae; }
+.route-group > summary { display:flex; gap:12px; align-items:center; justify-content:space-between; min-height:62px; padding:12px 1px; cursor:pointer; list-style:none; }
+.route-group > summary::-webkit-details-marker { display:none; }
+.route-group > summary::after { content:""; width:7px; height:7px; flex:none; border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor; transform:rotate(45deg); margin:0 5px 4px 0; }
+.route-group[open] > summary::after { transform:rotate(225deg); margin-bottom:-4px; }
+.route-group > summary:focus-visible { outline:2px dashed var(--ink); outline-offset:-2px; }
+.route-group-name { display:grid; gap:3px; margin-right:auto; }
+.route-group-name strong { font:600 1.15rem/1.25 var(--serif); }
+.route-group-name small, .route-group-count { font:400 .875rem/1.3 var(--sans); color:var(--muted); }
+.route-group-count { flex:none; white-space:nowrap; }
+.index-stop { grid-template-columns:1.6rem minmax(0,1fr); gap:10px; padding:.6rem .45rem; border-top:1px solid #dce2cf; border-radius:5px; font-size:1.2rem; min-height:55px; }
+.index-stop > small { font-size:.875rem; }
+.index-place-name { min-width:0; }
+.index-place-name small { display:block; font-size:.875rem; margin-top:2px; }
+.index-stop[aria-current="location"] { color:var(--roof); background:#f0e8cf; }
+.index-stop:hover { background:#f4eedc; }
+.route-subgroup { margin-top:.5rem; padding-left:13px; border-left:1px dashed #a7bdae; }
+.route-subgroup h3 { margin:.75rem 0 .3rem; font:600 1rem/1.4 var(--sans); }
+.route-subgroup h3 span { font-size:.875rem; font-weight:400; color:var(--muted); margin-left:.3rem; }
+.chapter .eyebrow { flex-wrap:wrap; row-gap:.2rem; }
+@media (max-width:380px) {
+  #index-dialog { padding:1rem; }
+  #index-dialog .dialog-head { top:-1rem; margin:-1rem -1rem 0; padding:1rem; }
+  .route-group > summary { gap:7px; }
+  .route-group-name strong { font-size:1.05rem; }
+  .route-group-count { font-size:.875rem; }
+}
+</style>
+</head>
+<body>
+<header class="site-frame">
+  <div class="masthead">
+    <div class="site-name"><a class="wordmark" href="#home" aria-label="Jing Peng, home">Jing Peng</a></div>
+    <button class="menu-toggle" id="town-menu-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="town-menu">
+      <span aria-hidden="true" class="eyes"><span class="eye"></span><span class="eye"></span></span><span class="mouth" aria-hidden="true"></span>
+    </button>
+    <nav class="chapters" id="town-menu" aria-label="Town menu" hidden>
+      <a href="#home">Home</a><a href="#travel">Travel</a><a href="#shelf">Music, Books &amp; Movies</a><a href="#cooking">Cooking</a><a href="#projects">Project Experience</a>
+    </nav>
+  </div>
+  <div class="return-row"><a class="town-return" href="#home">Back to home</a></div>
+</header>
+<main id="pages">
+<section class="town-home" id="home" data-page aria-label="The hillside town">
+  <div class="world"><div class="paper-map">
+    <div class="panorama" role="img" aria-label="Jing hiking, listening to music in a hammock, cooking and working in her hillside town."></div>
+    <a class="spot travel" href="#travel" aria-label="Travel"><span class="label">Travel</span></a>
+    <a class="spot shelf" href="#shelf" aria-label="Music, Books &amp; Movies"><span class="label">Music, Books &amp; Movies</span></a>
+    <a class="spot cooking" href="#cooking" aria-label="Cooking"><span class="label">Cooking</span></a>
+    <a class="spot projects" href="#projects" aria-label="Project Experience"><span class="label">Project Experience</span></a>
+  </div></div>
+</section>
+<section id="travel" data-page aria-label="Travel" hidden><div id="journey">
+ <div class="stage">
+  <div class="scene">
+   <svg id="atlas" role="img" aria-label="Illustrated world map of places I have visited" preserveAspectRatio="none">
+    <defs>
+     <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 0H10 M0 0V10" fill="none" stroke="#669992" stroke-opacity=".32" stroke-width=".045" vector-effect="non-scaling-stroke"/></pattern>
+     <g id="boot"><path d="M-1.3-2.9C-1.1-4.6 1.2-4.7 1.8-3.2c.6 1.6.15 3.7-.8 4.8l-2.3-.4c-.45-1.25-.45-2.8 0-4.1zM-1.45 2.15l2.3.37-.32 1.52c-.08.82-2.35.78-2.4-.08z"/></g>
+    </defs>
+    <g id="camera"><g opacity=".7"><image id="land" href="assets/land.svg" x="-180" y="-180" width="360" height="360"/><rect x="-360" y="-180" width="720" height="360" fill="url(#grid)"/></g><g id="mountains"></g><g id="journey-lines"></g></g>
+    <g id="labels" aria-hidden="true"></g><g id="steps" fill="#ab5137"></g><g id="pins"></g>
+   </svg>
+   <nav id="region-rail" aria-label="Browse places by region"></nav>
+   <div class="chapter">
+    <div class="travel-heading"><h1>Travel</h1><div class="art-stage travel-art" aria-hidden="true"><div class="stamp"><div class="scene-crop"></div></div><span class="postmark"><i></i><i></i><i></i></span></div></div>
+    <div class="destination" aria-live="polite" aria-atomic="true">
+    <div class="eyebrow"><span class="chapter-rule"></span><span id="region">Europe</span><span class="sep">/</span><span id="count">Stop 01 of 51</span></div>
+    <h2 id="place">St. Moritz</h2>
+    </div>
+   </div>
+   <figure class="postcard" id="postcard">
+    
+    <span class="frame-postmark postmark" aria-hidden="true"><i></i><i></i><i></i></span>
+    <div class="photo-space" id="travel-photo"></div>
+    <figcaption id="place-caption"></figcaption>
+   </figure>
+   <div class="cartouche" aria-hidden="true"><svg viewBox="0 0 50 62"><text x="25" y="10" text-anchor="middle">N</text><path d="M25 16 31 42 25 37 19 42Z" fill="#346963"/><path d="M25 17v20l-6 5z" fill="#fff1d2"/><path d="M25 37v15M10 37h30" fill="none" stroke="#346963" stroke-width="1"/><circle cx="25" cy="37" r="12" fill="none" stroke="#346963" stroke-width=".7"/></svg><span id="coords">46.49° N · 9.84° E</span></div>
+  </div>
+  <footer class="navigator">
+   <div class="scroll-hint"><svg viewBox="0 0 16 24" aria-hidden="true"><rect x="2.5" y="1" width="11" height="19" rx="5.5"/><path d="M8 5v5"/></svg><span id="hint">Scroll to travel</span></div>
+   <button id="open-index" class="index-toggle" aria-haspopup="dialog" aria-controls="index-dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/></svg>Place index</button>
+  </footer>
+ </div>
+</div></section>
+<section class="chapter-page shelf-page" id="shelf" data-page aria-label="Music, Books and Movies" hidden>
+  <div class="lines-stage">
+    <svg class="lines-drawing" viewBox="0 0 900 230" preserveAspectRatio="none" role="img" aria-label="Five hand-drawn lines turn from violin music into an open book and then a strip of film with pale green hills and a soft red sun">
+      <defs>
+        <linearGradient id="shelf-ink-gradient" gradientUnits="userSpaceOnUse" x1="0" x2="100%" y1="0" y2="24%">
+          <stop stop-color="#dbaa08"/><stop offset=".16" stop-color="#ffd118"/>
+          <stop offset=".27" stop-color="#eab409"/><stop offset=".33" stop-color="#ffe55a"/>
+          <stop offset=".347" stop-color="#fff9c4"/><stop offset=".367" stop-color="#ffe34a"/>
+          <stop offset=".46" stop-color="#e5aa04"/><stop offset=".66" stop-color="#ffcf0c"/>
+          <stop offset=".77" stop-color="#ffe75a"/><stop offset=".79" stop-color="#fff7b6"/>
+          <stop offset=".812" stop-color="#ffda29"/><stop offset="1" stop-color="#eabb09"/>
+        </linearGradient>
+        <linearGradient id="shelf-gold-detail" href="#shelf-ink-gradient" gradientUnits="objectBoundingBox"
+          gradientTransform="rotate(0)" x1=".12" x2=".74" y1="0" y2="1"/>
+      </defs>
+      <g id="shelf-film-color" opacity="0" aria-hidden="true" pointer-events="none">
+        <path fill="#c3d6b9"/><path fill="#aac5a3"/><path fill="#e8a5a0"/>
+      </g>
+      <g class="lines-ink" fill="none" aria-hidden="true">
+        <path/><path/><path/><path/><path/>
+      </g>
+      <g class="lines-music" aria-hidden="true"></g>
+      <g class="lines-detail" aria-hidden="true"></g>
+    </svg>
+    <div class="lines-controls">
+      <input id="lines-range" type="range" min="0" max="1000" step="1" value="0" aria-label="Move between Music, Books and Movies" aria-valuetext="Music">
+      <nav class="lines-stops" aria-label="Jump to a scene">
+        <button type="button" aria-pressed="true">Music</button>
+        <button type="button" aria-pressed="false">Books</button>
+        <button type="button" aria-pressed="false">Movies</button>
+      </nav>
+    </div>
+  </div>
+  <details class="shelf-notes">
+    <summary><span>Listening notes</span></summary>
+    <div class="shelf-entries" data-notes-title="Listening notes">
+      <h2>My instruments</h2>
+      <p>My violin has been a friend since I was five. My ukulele keeps me company when I sing.</p>
+      <h2>Albums I keep coming back to</h2>
+      <ul class="shelf-list shelf-credits" aria-label="Albums and artists">
+        <li><cite>The Phantom of the Opera</cite><span>Andrew Lloyd Webber, Charles Hart, Gerard Butler &amp; Emmy Rossum</span></li>
+        <li><cite>Weathering With You</cite><span>RADWIMPS</span></li>
+        <li><cite>Norman F*****g Rockwell!</cite><span>Lana Del Rey</span></li>
+        <li><cite>David Tao</cite><span>David Tao</span></li>
+        <li><cite>Red (Taylor’s Version)</cite><span>Taylor Swift</span></li>
+        <li><cite>MADE</cite><span>BIGBANG</span></li>
+      </ul>
+    </div>
+    <div class="shelf-entries" data-notes-title="Reading notes" hidden>
+      <ul class="shelf-list shelf-credits" aria-label="Books and authors">
+        <li><cite>The Three-Body Problem</cite><span>Liu Cixin</span></li>
+        <li><cite>The End of Eternity</cite><span>Isaac Asimov</span></li>
+        <li><cite>The Herd’s Path</cite><span>Li Juan</span></li>
+        <li><cite>Dream of the Red Chamber</cite><span>Cao Xueqin</span></li>
+        <li><cite>Zen and the Art of Motorcycle Maintenance</cite><span>Robert M. Pirsig</span></li>
+      </ul>
+    </div>
+    <div class="shelf-entries" data-notes-title="Film notes" hidden>
+      <ul class="shelf-list" aria-label="Favorite films">
+        <li><cite>Interstellar</cite></li>
+        <li><cite>Before Sunrise</cite></li>
+        <li><cite>La La Land</cite></li>
+        <li><cite>Dead Poets Society</cite></li>
+        <li>All of Hayao Miyazaki’s films</li>
+      </ul>
+    </div>
+  </details>
+</section>
+<section class="chapter-page cooking-page" id="cooking" data-page aria-labelledby="cooking-title" hidden>
+  <div class="kitchen-cover">
+    <svg class="kitchen-filter-defs" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        <!-- Keep the ink and painted colors, letting both flat paper colors show the page through. -->
+        <filter id="kitchen-paper" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+          <feFlood flood-color="#fef5f8" result="pinkPaper"/>
+          <feBlend in="SourceGraphic" in2="pinkPaper" mode="difference"/>
+          <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  20 20 20 0 -.3" result="offPaper"/>
+          <feFlood flood-color="#ceedf0" result="blueCounter"/>
+          <feBlend in="SourceGraphic" in2="blueCounter" mode="difference"/>
+          <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  20 20 20 0 -.3" result="offCounter"/>
+          <feComposite in="offPaper" in2="offCounter" operator="in" result="drawing"/>
+          <feComposite in="SourceGraphic" in2="drawing" operator="in"/>
+        </filter>
+      </defs>
+    </svg>
+    <h2 id="cooking-title">Cooking</h2>
+    <div class="kitchen-illustration">
+      <img src="assets/kitchen/banner.webp" width="1900" height="618" alt="A dog and a calico cat in chef hats, drawn by Jing for her kitchen menu.">
+    </div>
+  </div>
+  <div class="kitchen-tabs" role="tablist" aria-label="Browse dishes">
+    <button type="button" role="tab" id="mains-tab" aria-controls="mains-panel" aria-selected="true">Mains</button>
+    <button type="button" role="tab" id="sides-tab" aria-controls="sides-panel" aria-selected="false" tabindex="-1">Sides &amp; Sweets</button>
+  </div>
+  <div class="dish-gallery" id="mains-panel" role="tabpanel" aria-labelledby="mains-tab" tabindex="0">
+    <figure><img src="assets/kitchen/zhaoshaojituifan.webp" alt="" decoding="async" loading="lazy"><figcaption>Teriyaki Chicken Rice Bowl</figcaption></figure>
+    <figure><img src="assets/kitchen/koushui_chicken.webp" alt="" decoding="async" loading="lazy"><figcaption>Sichuan Chili Oil Chicken</figcaption></figure>
+    <figure><img src="assets/kitchen/luroufan.webp" alt="" decoding="async" loading="lazy"><figcaption>Taiwanese Braised Pork Rice</figcaption></figure>
+    <figure><img src="assets/kitchen/taishidapaofan.webp" alt="" decoding="async" loading="lazy"><figcaption>Thai Basil Pork Rice</figcaption></figure>
+    <figure><img src="assets/kitchen/huangmenji.webp" alt="" decoding="async" loading="lazy"><figcaption>Braised Chicken with Mushrooms</figcaption></figure>
+    <figure><img src="assets/kitchen/garlic_ribs.webp" alt="" decoding="async" loading="lazy"><figcaption>Garlic Pork Ribs</figcaption></figure>
+    <figure><img src="assets/kitchen/paigudundoujiao.webp" alt="" decoding="async" loading="lazy"><figcaption>Braised Ribs with Green Beans</figcaption></figure>
+    <figure><img src="assets/kitchen/tudoudunniunan.webp" alt="" decoding="async" loading="lazy"><figcaption>Beef Brisket and Potato Stew</figcaption></figure>
+    <figure><img src="assets/kitchen/baozaifan.webp" alt="" decoding="async" loading="lazy"><figcaption>Clay Pot Rice with Chinese Sausage</figcaption></figure>
+    <figure><img src="assets/kitchen/suanxiangjichi.webp" alt="" decoding="async" loading="lazy"><figcaption>Garlic Chicken Wings</figcaption></figure>
+    <figure><img src="assets/kitchen/zhezhe_chicken.webp" alt="" decoding="async" loading="lazy"><figcaption>Cantonese Sizzling Chicken</figcaption></figure>
+    <figure><img src="assets/kitchen/zajiangmian.webp" alt="" decoding="async" loading="lazy"><figcaption>Zhajiang Noodles</figcaption></figure>
+    <figure><img src="assets/kitchen/linyichaoji.webp" alt="" decoding="async" loading="lazy"><figcaption>Linyi Stir-Fried Chicken</figcaption></figure>
+    <figure><img src="assets/kitchen/huangdoumenzhuti.webp" alt="" decoding="async" loading="lazy"><figcaption>Braised Pork Trotters with Soybeans</figcaption></figure>
+    <figure><img src="assets/kitchen/hongshaozhuti.webp" alt="" decoding="async" loading="lazy"><figcaption>Red-Braised Pork Trotters</figcaption></figure>
+    <figure><img src="assets/kitchen/chaopaigu.webp" alt="" decoding="async" loading="lazy"><figcaption>Stir-Fried Pork Ribs</figcaption></figure>
+    <figure><img src="assets/kitchen/suantairoumo.webp" alt="" decoding="async" loading="lazy"><figcaption>Garlic Scapes with Minced Pork</figcaption></figure>
+    <figure><img src="assets/kitchen/ningmengganjianji.webp" alt="" decoding="async" loading="lazy"><figcaption>Pan-Seared Lemon Chicken</figcaption></figure>
+  </div>
+  <div class="dish-gallery" id="sides-panel" role="tabpanel" aria-labelledby="sides-tab" tabindex="0" hidden>
+    <figure><img src="assets/kitchen/mocha_crepes.webp" alt="" decoding="async" loading="lazy"><figcaption>Matcha Crêpes</figcaption></figure>
+    <figure><img src="assets/kitchen/crepes.webp" alt="" decoding="async" loading="lazy"><figcaption>Fruit Crêpes</figcaption></figure>
+    <figure><img src="assets/kitchen/hongchahuangyoubing.webp" alt="" decoding="async" loading="lazy"><figcaption>Black Tea Shortbread</figcaption></figure>
+    <figure><img src="assets/kitchen/mafendangao.webp" alt="" decoding="async" loading="lazy"><figcaption>Blueberry Muffins</figcaption></figure>
+    <figure><img src="assets/kitchen/manyuemeiquqi.webp" alt="" decoding="async" loading="lazy"><figcaption>Cranberry Cookies</figcaption></figure>
+    <figure><img src="assets/kitchen/nanguabing.webp" alt="" decoding="async" loading="lazy"><figcaption>Pumpkin Cakes</figcaption></figure>
+    <figure><img src="assets/kitchen/mochawuhuaguoxuehuasu.webp" alt="" decoding="async" loading="lazy"><figcaption>Matcha and Fig Snowflake Crisps</figcaption></figure>
+    <figure><img src="assets/kitchen/hongzaohetaojuan.webp" alt="" decoding="async" loading="lazy"><figcaption>Red Date and Walnut Rolls</figcaption></figure>
+    <figure><img src="assets/kitchen/zhaxiaosurou.webp" alt="" decoding="async" loading="lazy"><figcaption>Crispy Pork Strips</figcaption></figure>
+    <figure><img src="assets/kitchen/lvdoutang.webp" alt="" decoding="async" loading="lazy"><figcaption>Sweet Mung Bean Soup</figcaption></figure>
+    <figure><img src="assets/kitchen/niunaikaotusi.webp" alt="" decoding="async" loading="lazy"><figcaption>Milk-Baked Toast</figcaption></figure>
+  </div>
+</section>
+<section class="chapter-page projects-page" id="projects" data-page aria-labelledby="projects-title" hidden>
+  <h2 id="projects-title">Project Experience</h2>
+  <div class="case-files">
+    <section class="project-folder folder-research" aria-labelledby="folder-research-title">
+      <h3 class="folder-cover" id="folder-research-title">Research</h3>
+      <div class="folder-files">
+        <button class="project-tab" type="button" data-card="case-sonic" aria-haspopup="dialog" aria-controls="project-reader"><span>Sonic Vista</span></button>
+      </div>
+    </section>
+    <section class="project-folder folder-crypto" aria-labelledby="folder-crypto-title">
+      <h3 class="folder-cover" id="folder-crypto-title">Crypto</h3>
+      <div class="folder-files">
+        <button class="project-tab" type="button" data-card="case-market" aria-haspopup="dialog" aria-controls="project-reader"><span>Market Making</span></button>
+        <button class="project-tab" type="button" data-card="case-liquidity" aria-haspopup="dialog" aria-controls="project-reader"><span>USD Liquidity</span></button>
+        <button class="project-tab" type="button" data-card="case-wallet" aria-haspopup="dialog" aria-controls="project-reader"><span>Wallet Operations</span></button>
+      </div>
+    </section>
+    <section class="project-folder folder-payment" aria-labelledby="folder-payment-title">
+      <h3 class="folder-cover" id="folder-payment-title">Payment</h3>
+      <div class="folder-files">
+        <button class="project-tab" type="button" data-card="case-finance" aria-haspopup="dialog" aria-controls="project-reader"><span>Finance Automation</span></button>
+        <button class="project-tab" type="button" data-card="case-partners" aria-haspopup="dialog" aria-controls="project-reader"><span>Payment Partners</span></button>
+        <button class="project-tab" type="button" data-card="case-risk" aria-haspopup="dialog" aria-controls="project-reader"><span>Fraud Risk</span></button>
+        <button class="project-tab" type="button" data-card="case-checkout" aria-haspopup="dialog" aria-controls="project-reader"><span>Online Checkout</span></button>
+        <button class="project-tab" type="button" data-card="case-payment-ops" aria-haspopup="dialog" aria-controls="project-reader"><span>Payment Operations</span></button>
+      </div>
+    </section>
+  </div>
+  <dialog id="project-reader" aria-label="Project card">
+    <div class="project-sheet">
+      <div class="sheet-head"><span class="sheet-label" aria-hidden="true"></span><button class="refile" type="button" aria-label="Return card to folder" title="Return card to folder" autofocus><span aria-hidden="true">×</span></button></div>
+      <article class="case-file" id="case-sonic" aria-labelledby="case-sonic-title" hidden>
+        <p class="file-tab">NUS Augmented Human Lab · Product Designer &amp; App Developer</p>
+        <h4 id="case-sonic-title">Sonic Vista</h4>
+        <p>What does a landscape photo sound like? I designed and built a mobile app that lets blind and low-vision people explore a photo by ear. With a voice command or a gesture, they can choose between four audio versions, from spoken descriptions to soundscapes.</p>
+        <p class="case-result">Seven people took the app on their own outings for a week and contributed over 70 photos. Their experiences helped us decide what to explore next.</p>
+        <a class="paper-link" href="https://doi.org/10.1145/3772318.3791655" target="_blank" rel="noopener noreferrer">Read our CHI 2026 paper</a>
+      </article>
+      <article class="case-file" id="case-finance" aria-labelledby="case-finance-title" hidden>
+        <p class="file-tab">StraitsX · Product Manager</p>
+        <h4 id="case-finance-title">Finance Automation</h4>
+        <p>Every fiat payment or stablecoin transfer had to find its way into the books. I led the work to turn those transactions into audit-ready ledger entries and connect them to Workday.</p>
+        <p class="case-result">The finance team cut its manual workload by 20%.</p>
+      </article>
+      <article class="case-file" id="case-market" aria-labelledby="case-market-title" hidden>
+        <p class="file-tab">StraitsX · Product Manager</p>
+        <h4 id="case-market-title">Keeping XUSD close to one dollar</h4>
+        <p>XUSD is designed to trade at one US dollar, even while the team is asleep. I delivered a system that watches its price across exchanges and places buy and sell orders around the clock. It also limits how much inventory the team holds when markets move sharply.</p>
+        <p class="case-result">Automating those trades saved 98 hours of manual trading each week.</p>
+      </article>
+      <article class="case-file" id="case-liquidity" aria-labelledby="case-liquidity-title" hidden>
+        <p class="file-tab">StraitsX · Product Manager</p>
+        <h4 id="case-liquidity-title">Getting dollars to the right account</h4>
+        <p>A large trade can need dollars in a different account from the one holding them. I designed the systems that convert stablecoins into fiat currency and route USD between accounts.</p>
+        <p class="case-result">That gave the team more flexibility to fund large transactions and market making, with fewer transfers to arrange by hand.</p>
+      </article>
+      <article class="case-file" id="case-wallet" aria-labelledby="case-wallet-title" hidden>
+        <p class="file-tab">StraitsX · Product Manager</p>
+        <h4 id="case-wallet-title">Moving funds between wallets</h4>
+        <p>Our operations team needed to move funds between online and offline wallets and keep track of transactions. I led the design and development of tools to automate those transfers, along with a dashboard where the team could monitor transactions.</p>
+      </article>
+      <article class="case-file" id="case-partners" aria-labelledby="case-partners-title" hidden>
+        <p class="file-tab">Huawei · West Europe Treasury · London</p>
+        <h4 id="case-partners-title">Finding the right payment partners</h4>
+        <p>I researched how customers paid across European markets and brought new cross-border payment partners on board. I reviewed which payment methods we offered and what we paid to process each transaction.</p>
+        <p class="case-result">Together, those changes cut transaction costs by 16%.</p>
+      </article>
+      <article class="case-file" id="case-risk" aria-labelledby="case-risk-title" hidden>
+        <p class="file-tab">Huawei · West Europe Treasury · London</p>
+        <h4 id="case-risk-title">Tracing fraudulent payments</h4>
+        <p>I traced fraudulent transactions across our European online stores and used what I found to refine the rules that flagged risky payments.</p>
+        <p class="case-result">Fraud fell to 1% of total online payment value.</p>
+      </article>
+      <article class="case-file" id="case-checkout" aria-labelledby="case-checkout-title" hidden>
+        <p class="file-tab">Huawei · E-Commerce Product Manager · Shenzhen</p>
+        <h4 id="case-checkout-title">From checkout to settlement</h4>
+        <p>I planned and launched the payment and settlement products behind our online checkout. Shoppers could see prices in multiple currencies. Behind the scenes, we routed each payment, matched the records and settled the funds.</p>
+        <p class="case-result">Transaction volume grew by 33% after launch.</p>
+      </article>
+      <article class="case-file" id="case-payment-ops" aria-labelledby="case-payment-ops-title" hidden>
+        <p class="file-tab">Huawei · E-Commerce Product Manager · Shenzhen</p>
+        <h4 id="case-payment-ops-title">Following a payment issue to its source</h4>
+        <p>I turned the operations team’s needs into prototypes and worked with engineers and designers to launch a platform with transaction dashboards. I also designed a database for error reports and a process for following up on them.</p>
+        <p class="case-result">Working with IT and operations, I helped resolve more than 30 system issues.</p>
+      </article>
+    </div>
+  </dialog>
+</section>
+</main>
+<dialog id="index-dialog" aria-labelledby="index-title"><div class="dialog-head"><h2 id="index-title">Places I’ve been</h2><button class="close" data-close aria-label="Close place index">×</button></div><ol id="route-list"></ol><p class="demo-note">51 places, grouped by region.</p></dialog>
+<noscript>Please enable JavaScript to follow the interactive route.</noscript>
+<script src="journal.js"></script>
+<script src="navigation.js"></script>
+<script src="lines.js"></script>
+</body>
+</html>
