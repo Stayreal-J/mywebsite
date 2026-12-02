@@ -10,15 +10,7 @@
 .shelf-page { --accent: #83503a; }
 .cooking-page { --accent: #a3452a; }
 .projects-page { --accent: #216660; }
-.town-return {
-  display: inline-flex; align-items: center; gap: 9px; min-height: 44px;
-  font-size: .92rem; font-weight: 650; color: var(--muted);
-}
-.town-return::before {
-  content: ""; width: 15px; height: 16px; background: currentColor;
-  clip-path: polygon(0 47%, 50% 0, 100% 47%, 87% 47%, 87% 100%, 60% 100%, 60% 70%, 40% 70%, 40% 100%, 13% 100%, 13% 47%);
-}
-.town-return:hover, .paper-link:hover { color: #97472a; }
+.paper-link:hover { color: #97472a; }
 .in-chapter .chapters a[aria-current="page"] { text-decoration: underline wavy; text-decoration-thickness: 1.5px; text-underline-offset: .25em; }
 .art-stage {
   position: relative; isolation: isolate; width: min(100%, 430px); aspect-ratio: 1.5;
