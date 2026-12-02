@@ -18,6 +18,7 @@ a { text-decoration: none; }
 .masthead { position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; width: 100%; padding: 18px clamp(20px,4vw,68px) 6px; }
 .site-name { display: flex; font: inherit; margin: 0; }
 .wordmark { display: inline-flex; gap: 8px; align-items: center; font: 600 clamp(1.45rem,2.7vw,2.2rem)/1.05 Baskerville, Georgia, serif; letter-spacing: -.055em; }
+.in-chapter .wordmark:hover { color: #97472a; }
 .menu-toggle { display: grid; justify-items: center; align-content: center; gap: 3px; width: 61px; height: 48px; padding: 0; border: 0; border-radius: 15px; background: transparent; touch-action: manipulation; }
 .eyes { display: flex; gap: 3px; align-items: end; transition: transform .16s ease-out; }
 .eye { display: grid; place-items: center; width: 25px; height: 25px; border-radius: 50%; background: #fff; }
