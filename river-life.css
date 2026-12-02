@@ -1,0 +1,71 @@
+/* Let the browser draw the original at its native aspect ratio. The edge
+   treatment is static and independent from the animated foreground. */
+#home .paper-map { max-width: 1536px; }
+#home .panorama { display: block; width: 100%; height: auto; background: none; filter: url("#hillside-edge"); }
+.river-life { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; }
+.river-life .lilac { --belly: #c0a8d3; --crown: #ead9c0; --cheek: #fff0cf; --wing: #796c9f; --tail: #63577f; }
+.river-life .blue { --belly: #a2d1b7; --crown: #e8c8a2; --cheek: #ffdbc2; --wing: #4a9193; --tail: #427a83; }
+.river-life .wake { opacity: .72; }
+.river-life .fall-ribbons { animation: river-fall 1.9s linear infinite; }
+.river-life .stream-glints { animation: water-travel 3.5s linear -1.5s infinite; }
+.river-life .sheen-one { animation: water-travel 5s linear -1s infinite; }
+.river-life .sheen-two { animation: water-travel 5.7s linear -3.8s infinite; }
+@keyframes river-fall { to { stroke-dashoffset: -27; } }
+@keyframes water-travel {
+  0% { opacity: 0; transform: translate(1px,-4px); }
+  22% { opacity: .77; }
+  73% { opacity: .71; }
+  100% { opacity: 0; transform: translate(-2px,8px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .river-life .fall-ribbons, .river-life .stream-glints, .river-life .pool-sheen { animation: none; }
+}
+.river-reflection { animation: river-light 4.8s linear infinite; }
+.reflection-1 { animation-delay: -1.9s; }
+.reflection-2 { animation-duration: 5.3s; animation-delay: -4s; }
+@keyframes river-light {
+  0% { opacity: 0; transform: translate(1px,-5px); }
+  24% { opacity: .91; }
+  69% { opacity: .88; }
+  100% { opacity: 0; transform: translate(-2px,8px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reflection-underpaint, .river-reflection { display: none; }
+  .river-reflection { animation: none; }
+}
+
+/* The painted steam occupies a 40 × 50 patch in the 960 × 640 illustration. */
+.kitchen-steam {
+  position: absolute;
+  left: 28.64583333%;
+  top: 64.0625%;
+  width: 4.16666667%;
+  height: 7.8125%;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse, #000 60%, transparent 74%);
+  mask-image: radial-gradient(ellipse, #000 60%, transparent 74%);
+}
+.typing-reveal, .typing-position { transform-origin: 0 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .typing-reveal { animation: screen-write 8s infinite; }
+  .typing-position { animation: screen-follow 8s infinite; }
+  .typing-caret { animation: screen-caret 1.4s ease-in-out infinite; }
+}
+@keyframes screen-write {
+  0%, 15%, 100% { transform: scaleX(0); }
+  19% { transform: scaleX(.15); }
+  26%, 35% { transform: scaleX(.36); }
+  43%, 49% { transform: scaleX(.65); }
+  58%, 83% { transform: scaleX(1); }
+}
+@keyframes screen-follow {
+  0%, 15%, 100% { transform: translateX(0); }
+  19% { transform: translateX(2.55px); }
+  26%, 35% { transform: translateX(6.12px); }
+  43%, 49% { transform: translateX(11.05px); }
+  58%, 83% { transform: translateX(17px); }
+}
+@keyframes screen-caret { 0%, 32%, 100% { opacity: .95; } 65%, 77% { opacity: .2; } }
+@media (prefers-reduced-motion: reduce) {
+  .kitchen-steam, .typing-caret, .reading-page { display: none; }
+}

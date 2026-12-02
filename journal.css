@@ -21,7 +21,7 @@ button { font: inherit; cursor: pointer; }
 button:focus-visible, a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .index-toggle { display: inline-flex; align-items:center; justify-content:center; gap:.45rem; padding:.4rem .65rem; border:0; border-radius:18px; font:600 .92rem/1.25 var(--sans); background:transparent; }
 .index-toggle:hover { background:var(--cream); }
-#journey { height: 5600vh; }
+#journey { height: 5490vh; }
 .stage { position: sticky; top: 0; display: flex; flex-direction: column; height: 100vh; height: 100svh; padding-top: var(--bar); }
 .scene { flex: 1; min-height: 0; position: relative; isolation: isolate; overflow: hidden; background: var(--water); }
 .scene::before {
@@ -63,11 +63,6 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--ink); outline-o
   background-repeat: no-repeat;
 }
 figcaption { padding: .85rem .4rem .55rem; }
-#place-caption {
-  min-height: 2.2em; color: var(--muted);
-  font: italic 400 clamp(.95rem, 1.35vw, 1.13rem)/1.45 var(--serif);
-  overflow-wrap: anywhere;
-}
 .cartouche { position: absolute; left: 5.2%; bottom: 4%; z-index: 2; display: flex; gap: 12px; align-items: flex-end; color: var(--muted); }
 .cartouche svg { width: 34px; height: 48px; }
 .cartouche text { fill: var(--ink); font: 10px var(--sans); }

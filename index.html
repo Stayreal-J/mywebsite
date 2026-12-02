@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="chapters.css">
 <link rel="stylesheet" href="journal.css">
 <link rel="stylesheet" href="lines.css">
+<link rel="stylesheet" href="river-life.css">
 <style>
 /* A grouped place index keeps the full collection easy to browse. */
 #index-dialog { width:min(28rem,calc(100vw - 28px)); overscroll-behavior:contain; scrollbar-gutter:stable; }
@@ -63,7 +64,126 @@
 <main id="pages">
 <section class="town-home" id="home" data-page aria-label="The hillside town">
   <div class="world"><div class="paper-map">
-    <div class="panorama" role="img" aria-label="Jing hiking, listening to music in a hammock, cooking and working in her hillside town."></div>
+    <img class="panorama" src="assets/hillside-slippers.jpg" width="1536" height="1024" decoding="async" fetchpriority="high" draggable="false" alt="Jing hiking, reading, cooking and working in her hillside town. A red postbox stands on the left terrace, two lovebirds visit the trees and yellow ducklings swim below the bridge.">
+    <svg class="river-life" viewBox="0 0 960 640" aria-hidden="true" focusable="false">
+      <defs>
+        <filter id="hillside-edge" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+          <feConvolveMatrix order="3" kernelMatrix="0 -0.10 0 -0.10 1.40 -0.10 0 -0.10 0" divisor="1" edgeMode="duplicate" preserveAlpha="true"/>
+        </filter>
+        <clipPath id="lower-river">
+          <path d="M406 560C409 537 424 516 442 511Q452 507 459 511Q476 522 479 544Q465 545 460 560Q470 572 493 575L504 575L504 592Q477 581 470 614L472 625L442 639L372 615L397 613L397 591Q420 605 443 591Q444 580 437 570Q425 554 406 560Z"/>
+        </clipPath>
+        <!-- The arch is in front of the ducks as they enter the pool. -->
+        <clipPath id="swimming-pool">
+          <path d="M395 570Q400 538 420 521Q440 503 459 510Q488 516 504 548L514 613L446 640L391 620Z"/>
+        </clipPath>
+        <clipPath id="upper-river">
+          <path d="M519 339L520 344L498 356Q482 372 483 400L484 418L469 429L469 449L447 461L445 419L421 415L457 400Q460 370 475 350Z"/>
+        </clipPath>
+        <linearGradient id="duck-sun" x2=".70" y2="1"><stop stop-color="#fff1a2"/><stop offset=".47" stop-color="#ffdb54"/><stop offset="1" stop-color="#efad28"/></linearGradient>
+        <linearGradient id="duck-wing" x2=".85" y2=".95"><stop stop-color="#ffe887"/><stop offset="1" stop-color="#efae2c"/></linearGradient>
+        <!-- A common tangent joins the upper rims. The return run sits beneath them. -->
+        <path id="threaded-film" d="M551.5 266.6L572.1 277A8.8 10.5 0 1 1 568 297.2L545.3 295.8A13.4 15.4 0 1 1 551.5 266.6Z"/>
+        <linearGradient id="book-leaf-paper" gradientUnits="userSpaceOnUse" x1="-12" x2="17" y1="0" y2="-4">
+          <stop stop-color="#fff5de"/><stop offset=".39" stop-color="#f5e6c5"/>
+          <stop offset=".53" stop-color="#e9d7b0"/><stop offset="1" stop-color="#fff4d7"/>
+        </linearGradient>
+        <clipPath id="laptop-typing"><rect class="typing-reveal" width="17" height="4"/></clipPath>
+        <g id="duck-paint">
+          <path d="M-12-6.8c1.1.5 2.8 2.4 4.5 1.9 3.4-3.9 10.5-4.7 15-2.4 4.4 2.3 3.6 6.6-.7 8.4C.6 3.2-9.2 2.3-11.4-2.2c-.8-1.5-.9-3.4-.6-4.6Z" fill="url(#duck-sun)"/>
+          <path d="M-9.1-3.5c2.8.2 5.7-3.7 10.8-2.1 1.2 1.4-.6 4.4-4.2 4.9-3.6.5-5.4-1.2-6.6-2.8Z" fill="url(#duck-wing)"/>
+          <path d="M1.3-9c-1.3-2.6-.2-5.6 1.7-7.2l-1.4-1.1c1.6-.5 3.6.2 4.1.5 3.6-.7 7.2 1.5 7.7 5 .6 3.7-1.4 7.2-5.4 7.6-3.1.4-5.6-1.7-6.7-4.8Z" fill="url(#duck-sun)"/>
+          <path d="M12.5-10.4c1.4 0 3-.5 4.6 0-.5 1.8-2.2 2.7-4.9 2.2Z" fill="#ed933b"/>
+          <circle cx="10.4" cy="-11.8" r="1.12" fill="#493e2d"/><circle cx="10.7" cy="-12.1" r=".29" fill="#fff6dd"/>
+          <path d="M-4.4.5c2.1.7 5.3.7 7 .2" stroke="#f7c24b" stroke-width=".85" fill="none" stroke-linecap="round"/>
+        </g>
+        <g id="duck-wake" fill="none" stroke-linecap="round">
+          <path d="M-6 .9q-5 1.8-10 .2m3 3.8q-6 .9-10-.8" stroke="#e7fff0" stroke-width="1.1"/>
+          <path d="M1 2.6c4 .5 7.2-.1 9.3-1.2" stroke="#a5e9d8" stroke-width="1.1"/>
+        </g>
+        <g id="lovebird-body">
+          <path d="M-4-3.8q-5 5.2-8.1 6.2.6-4.2 3.8-9Z" fill="var(--tail)"/>
+          <path d="M-7.8-4.6C-8.5-10-4.1-14.7 1.6-14c5 .9 7.2 5.4 4.4 9.6C2.6.6-5.1.5-7.8-4.6Z" fill="var(--belly)"/>
+          <path d="M-2-10.3c-1.2-4.7 1.3-8.1 5.6-8.1 4.2.2 6.7 3.4 5.4 7.4C8-7.8 5.6-6.3 2.5-6.8Z" fill="var(--crown)"/>
+          <path d="M2.3-15.7c3.4-2 6.7.2 7 3 .2 3.1-2.4 5.7-5.6 5.1-2.6-.5-3.8-2-4-3.8 1.8.2 2-2.6 2.6-4.3Z" fill="var(--cheek)"/>
+          <path d="M8.5-12.9c1.1-.5 3.3-.1 4.4 1.6l-1.4 2.4c-.9-1.5-1.8-2.3-3.1-2.3Z" fill="#ffcf85"/>
+          <circle cx="5.9" cy="-12.9" r="1.25" fill="#383e31"/><circle cx="6.3" cy="-13.2" r=".32" fill="#fff6df"/>
+        </g>
+        <path id="tucked-feathers" d="M-6.3-7.5c1.3-3.7 4.8-5 8.1-3.9C2-6.8-2.9-3-8.4-2.7Z" fill="var(--wing)"/>
+        <g id="flight-feathers">
+          <path d="M-.1-8.1c-4.9 2.1-9.8-.4-14.3-7.5 2.5.8 4.2 1 5.4.9-1.1-1.7-1.9-3.6-2.2-5.3 6.2 2.6 9.3 6.7 11.1 11.9Z" fill="var(--wing)"/>
+          <path d="M-12.7-14.9q4.4 3.6 9.6 5.8" stroke="var(--belly)" stroke-width="1" fill="none" opacity=".7" stroke-linecap="round"/>
+        </g>
+        <path id="bird-feet" d="m-.8-2 .3 2.5-2.2.4m5-3.2.5 2.6 2.4.1" fill="none" stroke="#875e42" stroke-width="1.1" stroke-linecap="round"/>
+        <path id="duck-course" d="M447 509C449 520 438 530 439 540S453 554 454 561C454 573 465 575 470 583S462 597 442 603C425 608 419 615 431 615S457 604 461 598C468 588 458 577 450 570S448 551 454 539Q466 519 447 509Z"/>
+      </defs>
+      <image href="assets/letterbox-terrace.webp" x="116.25" y="248.75" width="160" height="160"/>
+      <g fill="none" stroke-linejoin="round">
+        <use href="#threaded-film" stroke="#705339" stroke-width="2.4"/>
+        <use href="#threaded-film" stroke="#e7c991" stroke-width=".65" stroke-dasharray=".8 2.2"/>
+      </g>
+      <!-- Only the top edge of a leaf is visible above the cover from this angle.
+           All poses share the same origin at the binding. -->
+      <g class="reading-page" transform="translate(654.8 270.2)" opacity="0">
+        <path class="page-shadow" fill="#b6976b" d="M0 0Q5.5-3.2 15.8-1.2Q7.4-1.5 0 0Z" opacity="0"/>
+        <path class="page-leaf" fill="url(#book-leaf-paper)" stroke="#ecd9b3" stroke-width=".2" stroke-linejoin="round"
+          d="M0 0C2.3-3.5 9.8-5.1 14-3.4Q15.9-2.5 17.3-.4C12-.6 4.4.2 0 0Z"/>
+      </g>
+      <g transform="matrix(1 .10 -.23 1 707.5 464.8)" fill="#a1dcc2">
+        <rect width="6" height="1.6" rx=".65" opacity=".8"/>
+        <rect x="0" y="4.2" width="12" height="1" rx=".45" opacity=".56"/>
+        <g transform="translate(0 8)" opacity=".84">
+          <g clip-path="url(#laptop-typing)">
+            <rect y="1" width="5" height="1.2" rx=".5"/>
+            <rect x="6.8" y="1" width="3.2" height="1.2" rx=".5"/>
+            <rect x="11.8" y="1" width="4.7" height="1.2" rx=".5"/>
+          </g>
+          <g class="typing-position"><rect class="typing-caret" x=".8" width="1" height="3" rx=".35" fill="#e0e6bd"/></g>
+        </g>
+      </g>
+      <g clip-path="url(#upper-river)" fill="none" stroke-linecap="round">
+        <g class="fall-ribbons" stroke="#dffff0" opacity=".83">
+          <path d="M507 345Q493 348 483 353Q466 372 465 404" stroke-width="2.3" stroke-dasharray="8 19"/>
+          <path d="M519 344Q501 350 490 356Q478 376 477 405" stroke-width="1.6" stroke-dasharray="9 18"/>
+          <path d="M506 350Q481 359 472 400" stroke-width="1.2" stroke-dasharray="3 24"/>
+        </g>
+        <g class="stream-glints" stroke="#c3fff1" stroke-width="1.35">
+          <path d="M455 407q7-2 14 0m-20 18q5 1 10 0m-9 12q4 1 8-.2"/>
+        </g>
+      </g>
+      <g clip-path="url(#lower-river)" fill="none" stroke-linecap="round">
+        <g class="pool-sheen sheen-one" stroke="#a8f4df" stroke-width="1.5">
+          <path d="M432 525q6.5-1.5 11 .3m-25 24q7.5 1.5 12-.2m13 18q5-1.2 12 0m-10 32q6 .9 12-.5m-44 20q9 1.3 15-.6"/>
+        </g>
+        <g class="pool-sheen sheen-two" stroke="#e5fff4" stroke-width="1.3">
+          <path d="M447 536q5 1 9-.2m-31 21q5 1.1 10 0m23 25q6 1.3 13-.5m-40 27q4-1 11-.1"/>
+        </g>
+      </g>
+      <!-- Moving reflections keep the block-print shapes of the painted river. -->
+      <g class="reflection-underpaint">
+        <polygon points="436.5,525.5 437.5,523.5 438.5,522.5 461.5,522.5 463.5,526.5 436.5,526.5" fill="#4bd9d1" stroke="#4bd9d1" stroke-width="2.9" stroke-linejoin="round"/>
+        <polygon points="449.5,538.5 451.5,536.5 460.5,536.5 461.5,537.5 461.5,538.5" fill="#4cd8d0" stroke="#4cd8d0" stroke-width="2.9" stroke-linejoin="round"/>
+        <polygon points="424.5,543.5 425.5,542.5 442.5,542.5 442.5,546.5 424.5,546.5" fill="#4ad9d3" stroke="#4ad9d3" stroke-width="2.9" stroke-linejoin="round"/>
+        <polygon points="440.5,577.5 443.5,576.5 459.5,576.5 463.5,580.5 463.5,581.5 442.5,581.5" fill="#4ad5ce" stroke="#4ad5ce" stroke-width="2.9" stroke-linejoin="round"/>
+        <polygon points="436.5,605.5 437.5,604.5 466.5,604.5 466.5,608.5 436.5,608.5" fill="#3ed5ce" stroke="#3ed5ce" stroke-width="2.9" stroke-linejoin="round"/>
+        <polygon points="407.5,619.5 442.5,619.5 442.5,624.5 407.5,624.5" fill="#3fcec6" stroke="#3fcec6" stroke-width="2.9" stroke-linejoin="round"/>
+      </g>
+      <g clip-path="url(#lower-river)" fill="#edfff4">
+        <path class="river-reflection reflection-1" d="M438.2 524.0q5.0 -1.6 17.6 -1.4l5.0 2.0q-9.3 1.2 -22.6 0.9Z M424.4 544.5q3.8 -1.8 13.4 -1.7l3.8 2.4q-7.0 1.3 -17.2 1.0Z M437.7 607.0q5.8 -1.6 20.7 -1.4l5.8 2.0q-10.9 1.2 -26.5 0.9Z"/>
+        <path class="river-reflection reflection-2" d="M450.5 537.0q2.4 -1.1 8.5 -1.0l2.4 1.3q-4.5 0.8 -10.9 0.6Z M442.9 578.5q4.5 -1.8 15.8 -1.7l4.5 2.4q-8.3 1.3 -20.3 1.0Z M410.3 621.5q6.7 -1.8 23.7 -1.7l6.7 2.4q-12.5 1.3 -30.4 1.0Z"/>
+      </g>
+      <g class="duck-family" clip-path="url(#swimming-pool)">
+        <g class="duck" transform="translate(447 542)"><g class="duck-heading"><use class="wake" href="#duck-wake"/><g class="duck-float"><use href="#duck-paint"/></g></g></g>
+        <g class="duck" transform="translate(465 589)"><g class="duck-heading"><use class="wake" href="#duck-wake"/><g class="duck-float"><use href="#duck-paint"/></g></g></g>
+      </g>
+      <g class="lovebird lilac" transform="translate(741 182)">
+        <g class="bird-pose"><use class="bird-legs" href="#bird-feet"/><use href="#lovebird-body"/><use class="resting-wing" href="#tucked-feathers"/><g class="flying-wing" visibility="hidden"><use href="#flight-feathers"/></g></g>
+      </g>
+      <g class="lovebird blue" transform="translate(223 222)">
+        <g class="bird-pose"><use class="bird-legs" href="#bird-feet"/><use href="#lovebird-body"/><use class="resting-wing" href="#tucked-feathers"/><g class="flying-wing" visibility="hidden"><use href="#flight-feathers"/></g></g>
+      </g>
+    </svg>
+    <canvas class="kitchen-steam" width="64" height="80" aria-hidden="true"></canvas>
     <a class="spot travel" href="#travel" aria-label="Travel"><span class="label">Travel</span></a>
     <a class="spot shelf" href="#shelf" aria-label="Music, Books &amp; Movies"><span class="label">Music, Books &amp; Movies</span></a>
     <a class="spot cooking" href="#cooking" aria-label="Cooking"><span class="label">Cooking</span></a>
@@ -85,7 +205,7 @@
    <div class="chapter">
     <div class="travel-heading"><h1>Travel</h1><div class="art-stage travel-art" aria-hidden="true"><div class="stamp"><div class="scene-crop"></div></div><span class="postmark"><i></i><i></i><i></i></span></div></div>
     <div class="destination" aria-live="polite" aria-atomic="true">
-    <div class="eyebrow"><span class="chapter-rule"></span><span id="region">Europe</span><span class="sep">/</span><span id="count">Stop 01 of 51</span></div>
+    <div class="eyebrow"><span class="chapter-rule"></span><span id="region">Europe</span><span class="sep">/</span><span id="count">Stop 01 of 50</span></div>
     <h2 id="place">St. Moritz</h2>
     </div>
    </div>
@@ -93,7 +213,6 @@
     
     <span class="frame-postmark postmark" aria-hidden="true"><i></i><i></i><i></i></span>
     <div class="photo-space" id="travel-photo"></div>
-    <figcaption id="place-caption"></figcaption>
    </figure>
    <div class="cartouche" aria-hidden="true"><svg viewBox="0 0 50 62"><text x="25" y="10" text-anchor="middle">N</text><path d="M25 16 31 42 25 37 19 42Z" fill="#346963"/><path d="M25 17v20l-6 5z" fill="#fff1d2"/><path d="M25 37v15M10 37h30" fill="none" stroke="#346963" stroke-width="1"/><circle cx="25" cy="37" r="12" fill="none" stroke="#346963" stroke-width=".7"/></svg><span id="coords">46.49° N · 9.84° E</span></div>
   </div>
@@ -320,10 +439,11 @@
   </dialog>
 </section>
 </main>
-<dialog id="index-dialog" aria-labelledby="index-title"><div class="dialog-head"><h2 id="index-title">Places I’ve been</h2><button class="close" data-close aria-label="Close place index">×</button></div><ol id="route-list"></ol><p class="demo-note">51 places, grouped by region.</p></dialog>
+<dialog id="index-dialog" aria-labelledby="index-title"><div class="dialog-head"><h2 id="index-title">Places I’ve been</h2><button class="close" data-close aria-label="Close place index">×</button></div><ol id="route-list"></ol><p class="demo-note">50 places, grouped by region.</p></dialog>
 <noscript>Please enable JavaScript to follow the interactive route.</noscript>
 <script src="journal.js"></script>
 <script src="navigation.js"></script>
 <script src="lines.js"></script>
+<script src="river-life.js"></script>
 </body>
 </html>
