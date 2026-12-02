@@ -99,9 +99,9 @@
   function sampleSteam() {
     const source = steamPatch.getContext("2d");
     if (!source || !steamInk || !paint.naturalWidth) return;
-    // Native artwork is 1536 × 1024. The crop starts at (275, 410) in scene units.
-    source.drawImage(paint, 440 - bleed, 656 - bleed, steamPatch.width, steamPatch.height,
-      0, 0, steamPatch.width, steamPatch.height);
+    // Fit the full bitmap to the 1536 × 1024 scene. The canvas clips it to the pan
+    // so the same patch is sampled from both the standard and Retina artwork.
+    source.drawImage(paint, bleed - 440, bleed - 656, 1536, 1024);
     steamReady = true;
   }
 
@@ -121,8 +121,8 @@
         0, y, steam.width, 1);
     }
   }
+  paint.addEventListener("load", sampleSteam);
   if (paint.complete) sampleSteam();
-  else paint.addEventListener("load", sampleSteam, {once: true});
 
   const readingPage = art.querySelector(".reading-page");
   const leaf = readingPage.querySelector(".page-leaf");
