@@ -162,24 +162,18 @@ dialog::backdrop { background: #174e4ca6; }
   @keyframes develop { from { opacity: .38; } to { opacity: 1; } }
 }
 
-/* The town header stays in the page flow. Chapters keep a fixed return link. */
+/* The masthead stays fixed while reading a chapter. */
 :root {
   --town-image: url("assets/hillside-slippers.jpg");
   --round: "Nunito", "Chalkboard SE", "Arial Rounded MT Bold", ui-rounded, "Trebuchet MS", sans-serif;
-  --mast-row: 72px;
-  --return-row: 49px;
-  --bar: calc(var(--mast-row) + var(--return-row));
+  --bar: 72px;
 }
 .in-chapter .site-frame { position:fixed; inset:0 0 auto; z-index:10; background:var(--sky); }
-.in-chapter .masthead { height:var(--mast-row); flex-wrap:nowrap; }
-.site-frame .return-row { width:min(100% - clamp(40px,10vw,160px),1060px); margin:auto; height:var(--return-row); display:flex; align-items:center; }
-body:not(.in-chapter) .return-row { display:none; }
-.site-frame .town-return { color:#3b6158; }
-.site-frame .town-return:hover { color:#97472a; }
+.in-chapter .masthead { height:var(--bar); flex-wrap:nowrap; }
 .in-chapter .chapters a[aria-current="page"] { color:#185f55; text-decoration:underline wavy; text-decoration-thickness:1.5px; text-underline-offset:.25em; }
 @media (max-width:75.999rem) {
   .in-chapter .site-frame .chapters {
-    position:absolute; top:calc(100% + var(--return-row)); right:var(--gutter);
+    position:absolute; top:100%; right:var(--gutter);
     width:max-content; max-width:calc(100vw - 40px); max-height:calc(100svh - var(--bar) - 14px); overflow:auto;
     display:grid; grid-template-columns:minmax(0,1fr); justify-items:stretch; gap:0;
     padding:6px 11px; border:0; border-radius:16px;
@@ -223,10 +217,8 @@ body:not(.in-chapter) .return-row { display:none; }
 #index-dialog { position:fixed; z-index:7; inset:auto max(3vw,16px) calc(var(--foot) + 8px) auto; margin:0; max-height:calc(100svh - var(--bar) - var(--foot) - 22px); }
 #index-dialog:not([open]) { display:none; }
 @media (max-width:720px) {
-  :root { --mast-row:58px; --return-row:40px; --bar:calc(var(--mast-row) + var(--return-row)); }
+  :root { --bar:58px; }
   .in-chapter .masthead { padding:8px 18px 2px; }
-  .site-frame .return-row { width:calc(100% - 40px); }
-  .site-frame .town-return { min-height:38px; }
   .chapter-page { padding-top:calc(var(--bar) + 14px); }
   .travel-heading { margin-bottom:.3rem; }
   .travel-heading h1 { font-size:clamp(2.35rem,8.5vw,3.5rem); }
@@ -237,10 +229,9 @@ body:not(.in-chapter) .return-row { display:none; }
   #index-dialog { right:10px; }
 }
 @media (max-height:560px) {
-  :root { --mast-row:42px; --return-row:33px; --bar:calc(var(--mast-row) + var(--return-row)); }
+  :root { --bar:42px; }
   .in-chapter .masthead { padding-block:2px 0; }
   .in-chapter .menu-toggle { transform:scale(.78); transform-origin:right center; }
-  .site-frame .town-return { min-height:31px; }
   .travel-heading h1 { font-size:2.1rem; }
   .travel-heading .art-stage { width:46px; }
   .destination h2 { font-size:1.3125rem; }
@@ -482,7 +473,6 @@ body:not(.in-chapter) .return-row { display:none; }
       <a href="#home">Home</a><a href="#travel">Travel</a><a href="#shelf"><span class="brush-label">Music, Books &amp; Movies</span></a><a href="#cooking">Cooking</a><a href="#projects">Project Experience</a>
     </nav>
   </div>
-  <div class="return-row"><a class="town-return" href="#home">Back to home</a></div>
 </header>
 <main id="pages">
 <section class="town-home" id="home" data-page aria-label="The hillside town">
