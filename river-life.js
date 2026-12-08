@@ -48,6 +48,7 @@
     duck.lastDepth = p.y;
   }
   function birdPose(bird, x, y, angle, dir, airborne, flap) {
+    bird.x = x; bird.y = y;
     bird.group.setAttribute("transform", 'translate(' + x + ' ' + y + ') scale(' + bird.size + ')');
     bird.pose.setAttribute("transform", 'scale(' + dir + ' 1) rotate(' + angle + ')');
     if (airborne !== bird.airborne) {
@@ -65,6 +66,7 @@
       const to = bird.route[(i + 1) % bird.route.length];
       const dir = Math.sign(to.x - from.x);
       if (t < from.rest) {
+        bird.restLeft = from.rest - t;
         // Settle on both feet, then occasionally cock the head toward the next perch.
         const nod = Math.max(0, 1 - Math.abs(t - from.rest * .58) / .34);
         birdPose(bird, from.x, from.y, -5 * nod, dir, false, 0);
@@ -78,6 +80,7 @@
         const x = from.x + (to.x - from.x) * along;
         const y = from.y + (to.y - from.y) * along - from.arc * arc + 1.8 * Math.sin(5 * Math.PI * u) * arc;
         const tilt = 15 * (2 * u - 1);
+        bird.restLeft = 0;
         const flap = .25 + .77 * Math.sin(t * turn * 4.2);
         birdPose(bird, x, y, tilt, dir, true, flap);
         return;
@@ -171,6 +174,24 @@
     if (family.lastElementChild !== nearest) family.appendChild(nearest);
     for (const bird of birds) visitPerches(bird, t);
   }
+
+  // A cursor (or finger) that comes close sends a resting lovebird to its next perch.
+  const map = home.querySelector(".paper-map");
+  function startle(event) {
+    if (reduce.matches) return;
+    const box = map.getBoundingClientRect();
+    const x = (event.clientX - box.left) / box.width * 960;
+    const y = (event.clientY - box.top) / box.height * 640;
+    for (const bird of birds) {
+      if (!bird.restLeft || bird.restLeft < .3) continue;
+      if (Math.hypot(x - bird.x, y - bird.y + 8) < 26) {
+        bird.phase += bird.restLeft - .05;
+        bird.restLeft = 0;
+      }
+    }
+  }
+  map.addEventListener("pointermove", startle);
+  map.addEventListener("pointerdown", startle);
 
   let frame = 0;
   let last = 0;

@@ -8,6 +8,7 @@
 <meta name="description" content="Explore Jing Peng’s hillside town, with projects in accessibility and payments, a music and film sketchbook, a home kitchen and a travel journal.">
 <link rel="stylesheet" href="town.css">
 <link rel="stylesheet" href="chapters.css">
+<link rel="stylesheet" href="eggs.css">
 <style>
 :root {
   color-scheme: light;
@@ -593,6 +594,49 @@ dialog::backdrop { background: #174e4ca6; }
       </g>
     </svg>
     <canvas class="kitchen-steam" width="64" height="80" aria-hidden="true"></canvas>
+    <svg class="town-eggs" viewBox="0 0 1536 1024" aria-hidden="true" focusable="false">
+      <defs>
+        <clipPath id="postbox-slot"><rect x="280" y="430" width="70" height="91.5"/></clipPath>
+        <filter id="egg-soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation=".7"/></filter>
+        <path id="twinkle-star" d="M0-11C1.2-3.4 3.4-1.2 11 0C3.4 1.2 1.2 3.4 0 11C-1.2 3.4-3.4 1.2-11 0C-3.4-1.2-1.2-3.4 0-11Z"/>
+      </defs>
+      <g fill="#fffbe2">
+        <g transform="translate(552 298)"><use class="twinkle t1" href="#twinkle-star"/></g>
+        <g transform="translate(1168 382)"><use class="twinkle t2" href="#twinkle-star"/></g>
+        <g transform="translate(1120 672)"><use class="twinkle t3" href="#twinkle-star"/></g>
+        <g transform="translate(414 622)"><use class="twinkle t4" href="#twinkle-star"/></g>
+      </g>
+      <g class="egg postbox">
+        <g clip-path="url(#postbox-slot)">
+          <g class="letter"><g class="letter-tilt">
+            <rect x="302.5" y="523" width="18" height="13" rx="1.5" fill="#fff4dc" stroke="#d8b98a" stroke-width=".8"/>
+            <path d="M303.5 524.5L311.5 530.5L319.5 524.5" fill="none" stroke="#d29a6a" stroke-width="1"/>
+            <path d="M311.5 532.2c-1.6-1.3-2.4-2-2.4-2.8 0-.7.6-1.1 1.2-1.1.5 0 .9.3 1.2.7.3-.4.7-.7 1.2-.7.6 0 1.2.4 1.2 1.1 0 .8-.8 1.5-2.4 2.8Z" fill="#e0533d"/>
+          </g></g>
+        </g>
+        <g class="hello">
+          <path d="M327 452h30a7 7 0 0 1 7 7v10a7 7 0 0 1-7 7h-16l-8 7 1-7h-7a7 7 0 0 1-7-7v-10a7 7 0 0 1 7-7Z" fill="#fff9e9" stroke="#47736d" stroke-width="1.3"/>
+          <text x="342" y="469.5" text-anchor="middle" font-family="Nunito, 'Arial Rounded MT Bold', ui-rounded, sans-serif" font-weight="800" font-size="12.5" fill="#194e4b">hi!</text>
+        </g>
+        <rect class="hit" x="284" y="474" width="58" height="110" rx="12"/>
+      </g>
+      <g class="egg dog">
+        <text class="z z1" x="934" y="916">z</text>
+        <text class="z z2" x="944" y="908" font-size="12">z</text>
+        <text class="z z3" x="952" y="901" font-size="10">z</text>
+        <g class="eye-cover" fill="#fdbd66" filter="url(#egg-soft)">
+          <ellipse cx="894.5" cy="939.3" rx="6.6" ry="3.6"/><ellipse cx="914" cy="939.3" rx="6.4" ry="3.6"/>
+        </g>
+        <g class="awake-eye"><ellipse cx="894.8" cy="938.8" rx="2.9" ry="3.4" fill="#3a2812"/><circle cx="895.9" cy="937.6" r="1" fill="#fff8e8"/></g>
+        <g class="awake-eye"><ellipse cx="913.8" cy="938.8" rx="2.9" ry="3.4" fill="#3a2812"/><circle cx="914.9" cy="937.6" r="1" fill="#fff8e8"/></g>
+        <g class="surprise">
+          <circle cx="944" cy="898" r="11" fill="#fff9e9" stroke="#47736d" stroke-width="1.3"/>
+          <text x="944" y="903.5" text-anchor="middle" font-family="Nunito, 'Arial Rounded MT Bold', ui-rounded, sans-serif" font-weight="900" font-size="15" fill="#a14028">!</text>
+        </g>
+        <rect class="hit" x="866" y="898" width="116" height="74" rx="24"/>
+      </g>
+    </svg>
+    <div class="spotlight" aria-hidden="true"></div>
     <a class="spot travel" href="#travel" aria-label="Travel"><span class="label">Travel</span></a>
     <a class="spot shelf" href="#shelf" aria-label="Music, Books &amp; Movies"><span class="label">Music, Books &amp; Movies</span></a>
     <a class="spot cooking" href="#cooking" aria-label="Cooking"><span class="label">Cooking</span></a>
@@ -854,5 +898,6 @@ dialog::backdrop { background: #174e4ca6; }
 <script src="navigation.js"></script>
 <script src="lines.js"></script>
 <script src="river-life.js"></script>
+<script src="eggs.js"></script>
 </body>
 </html>
