@@ -48,13 +48,24 @@ body:has(.chapters a[href="#projects"]:hover) .spot.projects .label {
   opacity: 1; transform: translate(-50%, 0);
 }
 
-/* 4. Touch screens have no hover, so the labels stay up. */
+/* 4. Touch screens have no hover: a small breathing dot marks each entrance. */
 @media (hover: none) {
-  .spot .label, .spot.shelf .label {
-    bottom: 4%; left: 50%; right: auto; transform: translate(-50%, 0);
-    opacity: .95; font-size: .68rem; padding: 3px 8px; border-radius: 10px;
+  .spot::after {
+    content: ""; position: absolute; left: 50%; top: 50%;
+    width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%;
+    background: #fffdf3; box-shadow: 0 0 0 1.5px rgb(25 78 75 / .45), 0 1px 4px rgb(20 60 58 / .3);
+    pointer-events: none;
   }
-  .spot:hover .label, .spot.shelf:hover .label, .spot:focus-visible .label { transform: translate(-50%, 0); }
+}
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  .spot::after { animation: breathe 2.6s ease-in-out infinite; }
+  .spot.shelf::after    { animation-delay: .65s; }
+  .spot.projects::after { animation-delay: 1.3s; }
+  .spot.cooking::after  { animation-delay: 1.95s; }
+}
+@keyframes breathe {
+  0%, 100% { transform: scale(1);   box-shadow: 0 0 0 1.5px rgb(25 78 75 / .45), 0 0 0 0 rgb(255 253 243 / .7); }
+  50%      { transform: scale(1.15); box-shadow: 0 0 0 1.5px rgb(25 78 75 / .45), 0 0 0 6px rgb(255 253 243 / 0); }
 }
 
 /* ---------- Curiosity bait ---------- */
