@@ -1,0 +1,112 @@
+/* ---------- Discoverability for the home map ---------- */
+
+/* 1. Spotlight: hovering an entrance dims everything else on the page.
+   eggs.js sets the hole's centre and size from the entrance it is on. */
+.spot { z-index: 4; }
+.spotlight {
+  position: fixed; inset: 0; z-index: 3; pointer-events: none; opacity: 0;
+  background: radial-gradient(var(--rx, 100px) var(--ry, 100px) at var(--cx, 50%) var(--cy, 50%),
+    transparent 0 62%, rgb(18 56 54 / .34) 100%);
+  transition: opacity .3s ease;
+}
+.spotlight.on { opacity: 1; }
+
+/* 2. Beckon: a few ripples roll across the four entrances after the page opens. */
+.spot::before {
+  content: ""; position: absolute; left: 50%; top: 50%;
+  width: 74px; height: 74px; margin: -37px 0 0 -37px; border-radius: 50%;
+  border: 3px solid #fffdf3;
+  box-shadow: 0 0 0 1.5px rgb(25 78 75 / .35), 0 0 14px rgb(255 255 255 / .8), inset 0 0 12px rgb(255 255 255 / .6);
+  opacity: 0; pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .spot::before { animation: beckon 1.5s ease-out 2 both; }
+  .spot.travel::before   { animation-delay: 1.1s; }
+  .spot.shelf::before    { animation-delay: 1.5s; }
+  .spot.projects::before { animation-delay: 1.9s; }
+  .spot.cooking::before  { animation-delay: 2.3s; }
+}
+@keyframes beckon {
+  0%   { opacity: 0; transform: scale(.4); }
+  15%  { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.5); }
+}
+
+/* 3. The town menu points at the matching place on the map. */
+body:has(.chapters a[href="#travel"]:hover)   .spot.travel .label,
+body:has(.chapters a[href="#shelf"]:hover)    .spot.shelf .label,
+body:has(.chapters a[href="#cooking"]:hover)  .spot.cooking .label,
+body:has(.chapters a[href="#projects"]:hover) .spot.projects .label {
+  opacity: 1; transform: translate(-50%, 0);
+}
+
+/* 4. Touch screens have no hover, so the labels stay up. */
+@media (hover: none) {
+  .spot .label, .spot.shelf .label {
+    bottom: 4%; left: 50%; right: auto; transform: translate(-50%, 0);
+    opacity: .95; font-size: .68rem; padding: 3px 8px; border-radius: 10px;
+  }
+  .spot:hover .label, .spot.shelf:hover .label, .spot:focus-visible .label { transform: translate(-50%, 0); }
+}
+
+/* ---------- Curiosity bait ---------- */
+.town-eggs { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.town-eggs .hit { pointer-events: all; fill: transparent; }
+.town-eggs .egg { -webkit-tap-highlight-color: transparent; }
+
+/* Twinkles beside each of the four Jings, one at a time. */
+.twinkle { opacity: 0; transform-box: fill-box; transform-origin: center; filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 1px #f5c84b); }
+@media (prefers-reduced-motion: no-preference) {
+  .twinkle { animation: twinkle 12s ease-in-out infinite; }
+  .twinkle.t2 { animation-delay: 3s; }
+  .twinkle.t3 { animation-delay: 6s; }
+  .twinkle.t4 { animation-delay: 9s; }
+}
+@keyframes twinkle {
+  0%, 9%, 100% { opacity: 0; transform: scale(.2) rotate(0); }
+  3%   { opacity: 1; transform: scale(1.15) rotate(25deg); }
+  6%   { opacity: .9; transform: scale(.85) rotate(50deg); }
+}
+
+/* Sleeping dog: an occasional "z"; it wakes up when the cursor comes by. */
+.dog .z { opacity: 0; font: 700 15px/1 "Nunito", "Arial Rounded MT Bold", ui-rounded, sans-serif; fill: #3f6d68; }
+@media (prefers-reduced-motion: no-preference) {
+  .dog .z { animation: snooze 7s ease-out infinite; }
+  .dog .z2 { animation-delay: .7s; }
+  .dog .z3 { animation-delay: 1.4s; }
+}
+@keyframes snooze {
+  0%   { opacity: 0; transform: translate(0, 0); }
+  8%   { opacity: .9; }
+  30%  { opacity: 0; transform: translate(10px, -22px); }
+  100% { opacity: 0; transform: translate(10px, -22px); }
+}
+.dog .awake-eye { transform-box: fill-box; transform-origin: center; transform: scaleY(0); transition: transform .18s ease-out; }
+.dog .eye-cover { opacity: 0; transition: opacity .12s; }
+.dog .surprise { opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; transform: translateY(6px) scale(.4); transition: opacity .2s, transform .25s cubic-bezier(.3,1.6,.6,1); }
+.dog:hover .z, .dog.poked .z { animation: none; opacity: 0; }
+.dog:hover .eye-cover, .dog.poked .eye-cover { opacity: 1; }
+.dog:hover .awake-eye, .dog.poked .awake-eye { transform: scaleY(1); }
+.dog:hover .surprise, .dog.poked .surprise { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .dog:hover .awake-eye, .dog.poked .awake-eye { animation: blink 3.2s .9s infinite; }
+}
+@keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+
+/* Postbox: a letter peeks out of the slot. */
+.postbox .letter { transform: translateY(0); transition: transform .45s cubic-bezier(.3,1.5,.6,1); }
+.postbox .letter-tilt { transform-box: fill-box; transform-origin: 50% 100%; }
+.postbox .hello { opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; transform: scale(.5); transition: opacity .2s .25s, transform .3s .25s cubic-bezier(.3,1.6,.6,1); }
+.postbox:hover .letter, .postbox.poked .letter { transform: translateY(-17px); }
+.postbox:hover .hello, .postbox.poked .hello { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .postbox:hover .letter-tilt, .postbox.poked .letter-tilt { animation: wiggle 1.6s .45s ease-in-out infinite; }
+}
+@keyframes wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-5deg); } 75% { transform: rotate(5deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .spotlight, .dog .awake-eye, .dog .surprise, .postbox .letter, .postbox .hello { transition: none; }
+}
+
+/* Keep the menu itself bright while one of its names is lighting up the map. */
+body:has(.chapters a:hover) .masthead { z-index: 5; }
