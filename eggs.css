@@ -1,3 +1,11 @@
+/* ---------- Load the home map as one picture ----------
+   Until the painting is decoded, keep the map (and the film reel, ducks and
+   other drawings over it) hidden, then fade it all in together. */
+.js #home .paper-map { opacity: 0; transition: opacity .3s ease; }
+.js #home .paper-map.ready { opacity: 1; }
+.js #home .paper-map:not(.ready) .spot::before { animation: none; }
+@media (prefers-reduced-motion: reduce) { .js #home .paper-map { transition: none; } }
+
 /* ---------- Discoverability for the home map ---------- */
 
 /* 1. Spotlight: hovering an entrance dims everything else on the page.
